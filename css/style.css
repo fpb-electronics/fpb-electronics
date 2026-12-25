@@ -796,3 +796,92 @@ cursor: pointer;
 .specs-table { grid-template-columns: 1fr; }
 .social-grid { grid-template-columns: 1fr; }
 }
+/* ---- CATEGORY FILTERS ---- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.filter-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .16s var(--ease-smooth);
+}
+.filter-btn:hover { color: var(--text-bright); border-color: var(--accent); }
+.filter-btn.active {
+  background: #141d26;
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.16);
+}
+
+/* ---- ADAPTIVE PHOTO SLOTS & GALLERY ---- */
+.mini-photo-slot {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background:
+    linear-gradient(90deg, rgba(42, 47, 56, 0.22) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(rgba(42, 47, 56, 0.22) 1px, transparent 1px) 0 0 / 20px 20px,
+    #0d0f12;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--text-dim);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.mini-photo-slot img,
+.photo-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0d0f12;
+}
+
+.gallery-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gallery-thumbs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.g-thumb {
+  width: 64px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #0d0f12;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.6;
+  padding: 0;
+  transition: opacity .15s, border-color .15s, transform .15s;
+}
+.g-thumb:hover { opacity: 0.95; }
+.g-thumb.active {
+  opacity: 1;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.g-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
